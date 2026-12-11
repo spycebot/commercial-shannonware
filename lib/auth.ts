@@ -1,7 +1,7 @@
 import GoogleProvider from 'next-auth/providers/google';
 import type { NextAuthOptions } from 'next-auth';
 
-const ALLOWED_EMAIL = 'bearwaker@gmail.com';
+const ALLOWED_EMAIL = process.env.ADMIN_EMAIL!.toLowerCase();
 
 export const authOptions: NextAuthOptions = {
   providers: [

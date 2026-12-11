@@ -12,6 +12,7 @@ node_modules/
 
 # Build artefacts
 next-env.d.ts
+*.tsbuildinfo
 
 # Logs
 *.log
