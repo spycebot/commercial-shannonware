@@ -3,6 +3,7 @@ import './globals.css';
 import SessionProvider from '@/components/SessionProvider';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://shannonware.com'),
   title: 'Shannonware — Shannon Douglas Ware',
   description: 'Software engineer · Bantry, Co. Cork · Interface Systems · Applied Computing · Hire Inquiries Open',
 };
