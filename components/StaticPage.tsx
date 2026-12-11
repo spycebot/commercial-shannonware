@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { T, FS, PAPER } from './tokens';
+import Logo from './Logo';
 import type { ReactNode } from 'react';
 
 interface Props {
@@ -22,12 +23,16 @@ export default function StaticPage({ label, title, children }: Props) {
         justifyContent: 'space-between',
       }}>
         <Link href="/" style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 10,
           fontFamily: T.mono,
           fontSize: FS.label,
           color: T.blue,
           textDecoration: 'none',
           letterSpacing: 2,
         }}>
+          <Logo size={22} />
           ← SHANNONWARE
         </Link>
         <span style={{ fontFamily: T.mono, fontSize: FS.label, color: T.fade, letterSpacing: 2 }}>
@@ -69,7 +74,6 @@ export default function StaticPage({ label, title, children }: Props) {
         flexWrap: 'wrap',
       }}>
         {[
-          { label: 'Impressum', href: '/impressum' },
           { label: 'Contact',   href: '/contact'   },
           { label: 'Terms',     href: '/terms'      },
           { label: 'Privacy',   href: '/privacy'    },

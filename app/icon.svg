@@ -1,0 +1,9 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <rect width="64" height="64" fill="#ede2bc"/>
+  <rect x="5" y="5" width="54" height="54" fill="none" stroke="#18385a" stroke-width="3"/>
+  <path d="M5 17 L5 5 L17 5" fill="none" stroke="#7a5c0a" stroke-width="3"/>
+  <path d="M59 47 L59 59 L47 59" fill="none" stroke="#7a5c0a" stroke-width="3"/>
+  <text x="32" y="41" text-anchor="middle"
+        font-family="'Share Tech Mono','Courier New',monospace"
+        font-size="25" font-weight="bold" fill="#18385a">SW</text>
+</svg>

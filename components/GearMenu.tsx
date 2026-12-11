@@ -11,7 +11,6 @@ export default function GearMenu() {
   const { data: session } = useSession();
 
   const navLinks = [
-    { label: 'Impressum', href: '/impressum' },
     { label: 'Contact',   href: '/contact'   },
     { label: 'Terms',     href: '/terms'      },
     { label: 'Privacy Policy', href: '/privacy' },

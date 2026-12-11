@@ -11,6 +11,7 @@ import BlockDiagram from '@/components/BlockDiagram';
 import HamburgerMenu from '@/components/HamburgerMenu';
 import GearMenu from '@/components/GearMenu';
 import Markdown from '@/components/Markdown';
+import Logo from '@/components/Logo';
 
 export interface ArticleLink {
   title: string;
@@ -221,6 +222,7 @@ export default function HomeClient({ articles, stories }: {
         <Parallax factor={0.16} style={{ position: 'absolute', right: '7%', top: '74%', width: 110, height: 1.5, background: 'rgba(24,56,90,0.5)', zIndex: 0 }} />
 
         <div style={{ position: 'relative', zIndex: 2 }}>
+          <Logo size={48} style={{ display: 'block', margin: '0 auto 18px' }} />
           <div style={{ fontFamily: T.mono, fontSize: FS.label, letterSpacing: 2, color: T.blue, marginBottom: 22 }}>
             PERSONAL PROMOTION SITE · REV 2026.07
           </div>
@@ -382,7 +384,8 @@ export default function HomeClient({ articles, stories }: {
 
         {/* ── 8. Sign-off + footer links ─────────────────────────────────────── */}
         <section style={{ padding: '30px 0 80px' }}>
-          <div style={{ textAlign: 'center', marginTop: 36, fontFamily: T.body, fontSize: FS.heading, letterSpacing: 5, color: T.ink }}>
+          <Logo size={32} style={{ display: 'block', margin: '36px auto 0' }} />
+          <div style={{ textAlign: 'center', marginTop: 10, fontFamily: T.body, fontSize: FS.heading, letterSpacing: 5, color: T.ink }}>
             SHANNONWARE
           </div>
           <div style={{ textAlign: 'center', fontFamily: T.mono, fontSize: FS.chrome, letterSpacing: 2, color: T.fade, marginTop: 8 }}>
@@ -400,7 +403,6 @@ export default function HomeClient({ articles, stories }: {
             marginTop: 44,
           }}>
             {[
-              { label: 'IMPRESSUM', href: '/impressum' },
               { label: 'CONTACT',   href: '/contact'   },
               { label: 'TERMS',     href: '/terms'     },
               { label: 'PRIVACY',   href: '/privacy'   },
