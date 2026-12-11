@@ -103,9 +103,67 @@ pull → `npm run build` → `pm2 restart shannonware`.
 - **Removed the Impressum page** and all links to it (gear menu, home footer,
   static-page footer), per updated requirements.
 
+### Sprint 7 — Next.js 14 → 16 + Auth.js v5 migration (planned, not started)
+
+`next@14.2.29` and `next-auth@4.24.14` carry known advisories (RCE/DoS/SSRF in
+Next.js; OAuth state-binding and email-normalization issues in Auth.js) whose
+only fix is a major-version jump. `npm audit fix --force` would blindly take
+this to `next@16.5.1` with no verification, so it's scoped as its own sprint
+instead.
+
+**Why bundled with an auth migration, not just a framework bump:** Next 15+'s
+App Router requires React 19, and `next-auth@4`'s `SessionProvider` has a
+documented crash under React 19 (reads `null` from a hook). v4's compatibility
+with Next 16 specifically is unconfirmed upstream. Upgrading the framework
+without also moving off `next-auth@4` risks trading today's CVEs for a broken
+sign-in flow.
+
+**Steps:**
+1. **Isolate the work.** Do the whole upgrade in a git worktree/branch, built
+   and run on a spare port (e.g. 3001) — never build mid-upgrade in the live
+   working directory pm2 is serving from.
+2. **Framework upgrade.**
+   - Run `npx @next/codemod@canary upgrade latest` (or two explicit hops,
+     14→15 then 15→16, if the single-shot codemod misbehaves).
+   - Bump `react`/`react-dom` to 19 and `@types/react`/`@types/react-dom` to
+     match.
+   - Fix the two call sites still using synchronous `params`/`searchParams`
+     (removed in 15, enforced in 16):
+     - `app/articles/[slug]/page.tsx` (`generateMetadata` and the page
+       component)
+     - `app/edit/page.tsx` (`searchParams.edit`)
+   - Confirm the VPS's Node.js ≥ 20.9 (Next 16's minimum) — bundle this check
+     into the pending Ubuntu 24.04 upgrade noted elsewhere in this doc.
+   - Check for any assumptions tied to the `middleware.ts` → `proxy.ts` rename
+     (none in use today, but verify after upgrading) and Next 16's new
+     `next/image` defaults.
+3. **Auth migration (`next-auth` v4 → Auth.js v5).** Migrate `lib/auth.ts`,
+   `app/api/auth/[...nextauth]/route.ts`, `components/SessionProvider.tsx`,
+   and every `useSession`/`signIn`/`signOut`/`getServerSession` call site
+   (`components/GearMenu.tsx`, `app/edit/page.tsx`, `app/actions/posts.ts`) to
+   the v5 API (root `auth.ts`, `auth()` replacing `getServerSession`). Re-verify
+   the Google-allowlist `signIn` callback and `ADMIN_EMAIL` check still work
+   under v5's callback shape.
+4. **Tooling.** `next lint` is deprecated/removed by Next 16 — move the `lint`
+   script to the ESLint CLI directly, with an `eslint-config-next` version
+   matched to Next 16. Re-run `npm audit`; the Next/postcss advisories from
+   Sprint 6 should clear.
+5. **Verify before merging:** full manual pass (scroll/animations, hamburger +
+   gear menus, sign-in/out, `/edit` create/update/delete, `/articles/[slug]`,
+   contact/terms/privacy, `/robots.txt`, `/sitemap.xml`, favicon), plus clean
+   `npm run build` and lint, on the worktree's spare port.
+6. **Deploy** only after that verification, via the existing pull → build →
+   `pm2 restart shannonware` procedure, with the pre-upgrade commit hash kept
+   on hand for rollback.
+
+**Known risks:** the Auth.js v5 migration is the biggest unknown (no prior
+precedent in this codebase); budget real manual testing time specifically for
+sign-in. Next.js 16 is a very recent release, so spot-check `react-markdown`
+and `@prisma/client` compatibility once the worktree is up.
+
+**Not in scope for this sprint:** adding a test framework — tracked as its
+own separate backlog item below.
+
 #### Known open items (deferred, not yet actioned)
-- `next@14.2.29` and `next-auth@4.24.14` have known advisories whose fix requires
-  a major-version upgrade (Next 14 → 16); deferred to its own sprint given the
-  scope of that migration.
 - No automated test suite yet, despite the "best practice" test-framework goal
   in `CLAUDE.md`.
